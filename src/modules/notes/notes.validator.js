@@ -1,19 +1,17 @@
-const createNoteValidator = ({ title, content }) => {
+export const createNoteValidator = ({ title, content }) => {
    if (!title || !content) {
       throw new Error("title & content must be send");
    }
-}
+};
 
-const deleteNoteValidator = ({ title }) => {
+export const deleteNoteValidator = ({ title }) => {
    if (!title) {
       throw new Error("title must be send");
    }
-}
+};
 
-const updateNoteValidator = ({ title, content }) => {
+export const updateNoteValidator = ({ title, content }) => {
    if (!title || !content) {
       throw new Error("title & content must be send");
    }
-}
-
-export { createNoteValidator, deleteNoteValidator, updateNoteValidator }
+};

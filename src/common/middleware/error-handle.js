@@ -7,4 +7,4 @@ export default (err, req, res, next) => {
    if (err.status == null || err.status === 500) {
       console.log(err);
    }
-}
+};

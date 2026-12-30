@@ -1,6 +1,6 @@
-import { createNoteValidator, deleteNoteValidator, updateNoteValidator } from "../validator/note.validator.js";
+import { createNoteValidator, deleteNoteValidator, updateNoteValidator } from "./notes.validator.js";
 
-class createNoteSchema {
+export class createNoteSchema {
    constructor({ title, content }) {
       title = title.trim();
       createNoteValidator({ title, content });
@@ -9,7 +9,7 @@ class createNoteSchema {
    }
 }
 
-class deleteNoteSchema {
+export class deleteNoteSchema {
    constructor({ title }) {
       title = title.trim();
       deleteNoteValidator({ title });
@@ -17,7 +17,7 @@ class deleteNoteSchema {
    }
 }
 
-class updateNoteSchema {
+export class updateNoteSchema {
    constructor({ title, content }) {
       title = title.trim();
       updateNoteValidator({ title, content });
@@ -25,5 +25,3 @@ class updateNoteSchema {
       this.content = content;
    }
 }
-
-export { updateNoteSchema, createNoteSchema, deleteNoteSchema }

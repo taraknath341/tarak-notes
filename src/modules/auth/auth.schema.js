@@ -1,6 +1,6 @@
-import { createUserValidator, loginAndSignupValidator } from "../validator/auth.validator.js";
+import { createUserValidator, loginAndSignupValidator } from "./auth.validator.js";
 
-class createUserSchema {
+export class createUserSchema {
    constructor({ countryCode, whatsappNumber, otp }) {
       // Validate Data
       createUserValidator({ countryCode, whatsappNumber, otp });
@@ -12,7 +12,7 @@ class createUserSchema {
    }
 }
 
-class loginAndSignupSchema {
+export class loginAndSignupSchema {
    constructor({ countryCode, whatsappNumber, password }) {
       // Validate Data
       loginAndSignupValidator({ countryCode, whatsappNumber, password });
@@ -23,5 +23,3 @@ class loginAndSignupSchema {
       this.password = password;
    }
 }
-
-export { createUserSchema, loginAndSignupSchema }
