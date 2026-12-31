@@ -12,18 +12,15 @@ const connectDB = async () => {
 
       db = {
          tarakprogram: client.db("tarakprogram"),
-         notepad: client.db("notepad")
-      }
+         notepad: client.db("notepad"),
+      };
 
-      await db.tarakprogram.collection("otp").createIndex(
-         { expiresAt: 1 },
-         { expireAfterSeconds: 0 }
-      );
+      await db.tarakprogram.collection("otp").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
       return db;
    } catch (err) {
       console.log(err.message);
    }
-}
+};
 
 export default connectDB;

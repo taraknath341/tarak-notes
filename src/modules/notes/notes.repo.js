@@ -1,16 +1,10 @@
-import connectDB from "../../common/database/connectDB.js";
+import connectDB from "../../common/functions/connectDB.js";
 import CRYPTO from "../../common/functions/crypto.js";
 import { createNoteSchema, deleteNoteSchema, updateNoteSchema } from "./notes.schema.js";
 
-let db = null;
-
-// get DB
-(async () => {
-   db = await connectDB();
-})();
-
 // এই নামের Note এর title Database এ allready exist করে নাকি চেক করে
 async function isNotepadTitleAllreadyExistChackerFromDatabase(username, title) {
+   const db = await connectDB();
    const findData = await db.notepad.collection(username).findOne(
       { title },
       {
@@ -22,6 +16,7 @@ async function isNotepadTitleAllreadyExistChackerFromDatabase(username, title) {
 
 // main repo
 export const createNoteRepo = async ({ username, body }) => {
+   const db = await connectDB();
    const data = new createNoteSchema(body);
    if (await isNotepadTitleAllreadyExistChackerFromDatabase(username, data.title)) {
       throw new Error("Title Allready Exist");
@@ -30,6 +25,7 @@ export const createNoteRepo = async ({ username, body }) => {
 };
 
 export const readAllNoteRepo = async ({ username }) => {
+   const db = await connectDB();
    let data = await db.notepad
       .collection(username)
       .find(
@@ -47,6 +43,7 @@ export const readAllNoteRepo = async ({ username }) => {
 };
 
 export const readANoteRepo = async ({ username, title }) => {
+   const db = await connectDB();
    const data = await db.notepad.collection(username).findOne(
       { title },
       {
@@ -66,6 +63,7 @@ export const updateNoteRepo = async ({ username, body }) => {
       throw new Error("Title Not Exist");
    }
 
+   const db = await connectDB();
    await db.notepad.collection(username).updateOne(
       { title },
       {
@@ -81,5 +79,7 @@ export const deleteNoteRepo = async ({ username, body }) => {
       console.log("Title Not Exist");
       throw new Error("Title Not Exist");
    }
+
+   const db = await connectDB();
    await db.notepad.collection(username).deleteOne(data);
 };
