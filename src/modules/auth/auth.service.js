@@ -8,10 +8,10 @@ import {
    createOtpDocumentRepo,
 } from "./auth.repo.js";
 import otpCreate from "../../common/functions/create-otp.js";
-import sendWA from "../../common/functions/send-wa.js";
+import sendEmail from "../../common/functions/send-email.js";
 
-export const loginService = async ({ whatsappNumber, countryCode, password }) => {
-   const userAccountInfo = await getUserAccountPasswordRepo({ whatsappNumber, countryCode });
+export const loginService = async ({ email, password }) => {
+   const userAccountInfo = await getUserAccountPasswordRepo({ email });
    if ((await textToHash(password)) !== userAccountInfo?.password) {
       throw {
          status: 401,
@@ -20,42 +20,34 @@ export const loginService = async ({ whatsappNumber, countryCode, password }) =>
    }
 };
 
-export const createUserService = async ({ whatsappNumber, countryCode, otp }) => {
-   const find_data = await getOtpDocumentRepo({
-      whatsappNumber,
-      countryCode,
-   });
+export const createUserService = async ({ email, otp }) => {
+   const find_data = await getOtpDocumentRepo({ email });
    if ((await textToHash(otp)) !== find_data?.otp) {
       throw {
          status: 401,
          message: "Auth Faild",
       };
    }
-   await deleteOtpDocumentRepo({ whatsappNumber, countryCode });
-   await deleteAccountRepo({ countryCode, whatsappNumber });
+   await deleteOtpDocumentRepo({ email });
+   await deleteAccountRepo({ email });
    await createAccountRepo({
-      countryCode,
-      whatsappNumber,
+      email,
       password: find_data.password,
    });
 };
 
-export const signupService = async ({ whatsappNumber, countryCode, password }) => {
+export const signupService = async ({ email, password }) => {
    const otp = otpCreate();
-   const isOk = await sendWA(
-      countryCode + whatsappNumber,
-      `Your Tarak Program login OTP is *${otp}*. Do not share it with anyone.`,
-   );
+   const isOk = await sendEmail(email, otp);
    if (!isOk) {
       throw {
          status: 500,
          message: "Server Error",
       };
    }
-   await deleteOtpDocumentRepo({ whatsappNumber, countryCode });
+   await deleteOtpDocumentRepo({ email });
    await createOtpDocumentRepo({
-      whatsappNumber,
-      countryCode,
+      email,
       otp: await textToHash(otp),
       password: await textToHash(password),
       expiresAt: new Date(Date.now() + 2 * 60 * 1000), // 2 min

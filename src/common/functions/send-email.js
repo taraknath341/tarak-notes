@@ -1,6 +1,12 @@
 import emailOTP from "../views/email-otp.html.js";
 
 async function sendEmail(email, otp) {
+   // development
+
+   // console.log(email, otp);
+   // return true;
+
+   // production
    const { ok } = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
@@ -25,11 +31,7 @@ async function sendEmail(email, otp) {
    return ok;
 }
 
-// export default sendEmail;
-
-export default (whatsappN, countryCode, message) => {
-   console.log(whatsappN, countryCode, message);
-};
+export default sendEmail;
 
 // const data = await sendEmail("taraknath341@yahoo.com", "123456");
 // console.log(data);

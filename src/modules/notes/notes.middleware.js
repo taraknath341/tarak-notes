@@ -10,11 +10,10 @@ export const contentEncrypt = async (req, res, next) => {
 
 export const COOKIE_VALIDATION_MIDDLEWARE = (req, res, next) => {
    try {
-      const data = jwt.verify(req.signedCookies.token, process.env.JWT_KEY);
-      const username = data?.countryCode + data?.whatsappNumber;
-      req.body.username = username;
+      const { email } = jwt.verify(req.signedCookies.token, process.env.JWT_KEY);
+      req.body.username = email;
+      next();
    } catch (err) {
       res.redirect("/");
    }
-   next();
 };

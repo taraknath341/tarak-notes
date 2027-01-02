@@ -1,13 +1,10 @@
 import connectDB from "../../common/functions/connectDB.js";
 
 // Create User Repo
-export const getOtpDocumentRepo = async ({ whatsappNumber, countryCode }) => {
+export const getOtpDocumentRepo = async ({ email }) => {
    const db = await connectDB();
    const find_data = await db.tarakprogram.collection("otp").findOne(
-      {
-         whatsappNumber,
-         countryCode,
-      },
+      { email },
       {
          projection: ["otp", "password"],
       },
@@ -15,32 +12,22 @@ export const getOtpDocumentRepo = async ({ whatsappNumber, countryCode }) => {
    return find_data;
 };
 
-export const createAccountRepo = async ({ countryCode, whatsappNumber, password }) => {
+export const createAccountRepo = async ({ email, password }) => {
    const db = await connectDB();
-   await db.tarakprogram.collection("account").insertOne({
-      countryCode,
-      whatsappNumber,
-      password,
-   });
+   await db.tarakprogram.collection("account").insertOne({ email, password });
 };
 
-export const deleteAccountRepo = async ({ countryCode, whatsappNumber }) => {
+export const deleteAccountRepo = async ({ email }) => {
    const db = await connectDB();
-   await db.tarakprogram.collection("account").deleteOne({
-      countryCode,
-      whatsappNumber,
-   });
+   await db.tarakprogram.collection("account").deleteOne({ email });
 };
 
 // login repo
 
-export const getUserAccountPasswordRepo = async ({ whatsappNumber, countryCode }) => {
+export const getUserAccountPasswordRepo = async ({ email }) => {
    const db = await connectDB();
    const userAccountInfo = await db.tarakprogram.collection("account").findOne(
-      {
-         whatsappNumber,
-         countryCode,
-      },
+      { email },
       {
          projection: ["password"],
       },
@@ -50,21 +37,12 @@ export const getUserAccountPasswordRepo = async ({ whatsappNumber, countryCode }
 
 // signup repo
 
-export const deleteOtpDocumentRepo = async ({ whatsappNumber, countryCode }) => {
+export const deleteOtpDocumentRepo = async ({ email }) => {
    const db = await connectDB();
-   await db.tarakprogram.collection("otp").deleteMany({
-      whatsappNumber,
-      countryCode,
-   });
+   await db.tarakprogram.collection("otp").deleteMany({ email });
 };
 
-export const createOtpDocumentRepo = async ({ whatsappNumber, countryCode, otp, password, expiresAt }) => {
+export const createOtpDocumentRepo = async ({ email, otp, password, expiresAt }) => {
    const db = await connectDB();
-   await db.tarakprogram.collection("otp").insertOne({
-      whatsappNumber,
-      countryCode,
-      otp,
-      password,
-      expiresAt,
-   });
+   await db.tarakprogram.collection("otp").insertOne({ email, otp, password, expiresAt });
 };
