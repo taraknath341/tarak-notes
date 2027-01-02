@@ -8,7 +8,7 @@ export const createNoteControll = async (req, res) => {
    });
 };
 
-// patch request
+// query request
 export const readNoteControll = async (req, res) => {
    const data = await readNoteService(req.body);
    res.json(data);

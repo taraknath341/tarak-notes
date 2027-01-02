@@ -22,7 +22,7 @@ notesRoute.use((req, res, next) => {
 notesRoute
    .route("/")
    .post(createNoteControll)
-   .patch(readNoteControll) // জাতে browser থেকে request send করা না যায় তাই GET এর বদলে PATCH use করেছি ।
+   .query(readNoteControll) // QUERY মানে GET + req.body
    .put(updateNoteControll)
    .delete(deleteNoteControll);
 

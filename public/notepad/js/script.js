@@ -144,7 +144,7 @@ const previewContent = async (title) => {
          throw "client error: title not found";
       }
       const res = await fetch(`${window.location.origin}/notepad/api`, {
-         method: "PATCH",
+         method: "QUERY",
          headers: {
             "Content-Type": "application/json",
          },
@@ -166,7 +166,7 @@ const previewContent = async (title) => {
 const previewTitle = async () => {
    try {
       const res = await fetch(`${window.location.origin}/notepad/api`, {
-         method: "PATCH",
+         method: "QUERY",
          headers: {
             "Content-Type": "application/json",
          },
