@@ -1,22 +1,35 @@
-async function sendWA(fullNumber, message) {
-   // const { ok } = await fetch("https://textsnap.in/api/send", {
-   //    method: "POST",
-   //    headers: { "Content-Type": "application/json" },
-   //    body: JSON.stringify({
-   //       number: fullNumber, // 91XXXXX (without +)
-   //       type: "text",
-   //       message,
-   //       instance_id: process.env.INSTANCE_ID_TEXTSNAP,
-   //       access_token: process.env.ACCESS_TOKEN_TEXTSNAP,
-   //    }),
-   // });
-   // return ok;
-   console.log(message);
-   return true;
+import emailOTP from "../views/email-otp.html.js";
+
+async function sendEmail(email, otp) {
+   const { ok } = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+         "api-key": process.env.BREVO_API_KEY,
+         "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+         name: "Campaign sent via the API",
+         subject: "Tarak Notes - One Time Password",
+         sender: {
+            name: "Tarak Program",
+            email: "noreply@tarak.nx.kg",
+         },
+         to: [
+            {
+               email,
+            },
+         ],
+         htmlContent: emailOTP(otp),
+      }),
+   });
+   return ok;
 }
 
-export default sendWA;
+// export default sendEmail;
 
-// (async function () {
-//   await sendWA('919800457290', "I am Tarak 2");
-// })()
+export default (whatsappN, countryCode, message) => {
+   console.log(whatsappN, countryCode, message);
+};
+
+// const data = await sendEmail("taraknath341@yahoo.com", "123456");
+// console.log(data);

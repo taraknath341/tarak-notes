@@ -3,6 +3,6 @@
 export default (req, res) => {
    throw {
       status: 404,
-      message: "Page Not Found"
-   }
-}
+      message: "Page Not Found",
+   };
+};
