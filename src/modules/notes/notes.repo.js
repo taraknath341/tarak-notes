@@ -1,6 +1,7 @@
+import * as v from "valibot";
 import connectDB from "../../common/functions/connectDB.js";
 import CRYPTO from "../../common/functions/crypto.js";
-import { createNoteSchema, deleteNoteSchema, updateNoteSchema } from "./notes.schema.js";
+import { CreateNoteSchema, DeleteNoteSchema, UpdateNoteSchema } from "./notes.schema.js";
 
 // এই নামের Note এর title Database এ allready exist করে নাকি চেক করে
 async function isNotepadTitleAllreadyExistChackerFromDatabase(username, title) {
@@ -11,13 +12,13 @@ async function isNotepadTitleAllreadyExistChackerFromDatabase(username, title) {
          projection: ["title"],
       },
    );
-   return findData == null ? false : true;
+   return findData != null;
 }
 
 // main repo
 export const createNoteRepo = async ({ username, body }) => {
    const db = await connectDB();
-   const data = new createNoteSchema(body);
+   const data = v.parse(CreateNoteSchema, body);
    if (await isNotepadTitleAllreadyExistChackerFromDatabase(username, data.title)) {
       throw new Error("Title Allready Exist");
    }
@@ -56,7 +57,7 @@ export const readANoteRepo = async ({ username, title }) => {
 };
 
 export const updateNoteRepo = async ({ username, body }) => {
-   const { title, content } = new updateNoteSchema(body);
+   const { title, content } = v.parse(UpdateNoteSchema, body);
    // Title Not Exist নাকি চেক করে
    if (!(await isNotepadTitleAllreadyExistChackerFromDatabase(username, title))) {
       console.log("Title Not Exist");
@@ -73,7 +74,7 @@ export const updateNoteRepo = async ({ username, body }) => {
 };
 
 export const deleteNoteRepo = async ({ username, body }) => {
-   const data = new deleteNoteSchema(body);
+   const data = v.parse(DeleteNoteSchema, body);
    // Title Not Exist নাকি চেক করে
    if (!(await isNotepadTitleAllreadyExistChackerFromDatabase(username, data.title))) {
       console.log("Title Not Exist");

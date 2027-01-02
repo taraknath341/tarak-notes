@@ -1,25 +1,13 @@
-import { createUserValidator, loginAndSignupValidator } from "./auth.validator.js";
+import * as v from "valibot";
 
-export class createUserSchema {
-   constructor({ countryCode, whatsappNumber, otp }) {
-      // Validate Data
-      createUserValidator({ countryCode, whatsappNumber, otp });
+export const CreateUserSchema = v.object({
+   whatsappNumber: v.pipe(v.string()),
+   countryCode: v.pipe(v.string()),
+   otp: v.pipe(v.string(), v.length(6)),
+});
 
-      // Create Object
-      this.whatsappNumber = whatsappNumber;
-      this.countryCode = countryCode;
-      this.otp = otp;
-   }
-}
-
-export class loginAndSignupSchema {
-   constructor({ countryCode, whatsappNumber, password }) {
-      // Validate Data
-      loginAndSignupValidator({ countryCode, whatsappNumber, password });
-
-      // Create Object
-      this.whatsappNumber = whatsappNumber;
-      this.countryCode = countryCode;
-      this.password = password;
-   }
-}
+export const LoginAndSignupSchema = v.object({
+   whatsappNumber: v.pipe(v.string()),
+   countryCode: v.pipe(v.string()),
+   password: v.pipe(v.string(), v.minLength(8)),
+});

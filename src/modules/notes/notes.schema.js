@@ -1,27 +1,12 @@
-import { createNoteValidator, deleteNoteValidator, updateNoteValidator } from "./notes.validator.js";
+import * as v from "valibot";
 
-export class createNoteSchema {
-   constructor({ title, content }) {
-      title = title.trim();
-      createNoteValidator({ title, content });
-      this.title = title;
-      this.content = content;
-   }
-}
+export const CreateNoteSchema = v.object({
+   title: v.pipe(v.string(), v.trim()),
+   content: v.string(),
+});
 
-export class deleteNoteSchema {
-   constructor({ title }) {
-      title = title.trim();
-      deleteNoteValidator({ title });
-      this.title = title;
-   }
-}
+export const UpdateNoteSchema = CreateNoteSchema;
 
-export class updateNoteSchema {
-   constructor({ title, content }) {
-      title = title.trim();
-      updateNoteValidator({ title, content });
-      this.title = title;
-      this.content = content;
-   }
-}
+export const DeleteNoteSchema = v.object({
+   title: v.pipe(v.string(), v.trim()),
+});
