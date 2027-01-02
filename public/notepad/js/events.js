@@ -1,6 +1,6 @@
 let CurrentTitle = null;
 
-$(".panal-button").onclick = async e => {
+$(".panal-button").onclick = async (e) => {
    switch (e.target.className) {
       case "panal-hide-show": {
          showAndHideSidebar();
@@ -48,37 +48,31 @@ $(".panal-button").onclick = async e => {
          break;
       }
    }
-}
+};
 
-$(".sidebar").onclick = async e => {
+$(".sidebar").onclick = async (e) => {
    if (e.target.className === "note-title") {
       CurrentTitle = e.target.innerText;
       $(".editor-input").removeAttribute("disabled");
       noteItemFocus(e);
       await previewContent(e.target.innerText);
-   }
-
-   else if (e.target.className === "reload") {
+   } else if (e.target.className === "reload") {
       await previewTitle();
-   }
-
-   else if (e.target.className === "newNote") {
+   } else if (e.target.className === "newNote") {
       if (window.innerHeight > window.innerWidth) {
          showAndHideSidebar();
       }
       $("dialog.create-note").setAttribute("open", "");
    }
-}
+};
 
-$("dialog.create-note").onclick = async e => {
+$("dialog.create-note").onclick = async (e) => {
    if (e.target.value === "Cancel") {
       if (window.innerHeight > window.innerWidth && isSidebarHide) {
          showAndHideSidebar();
       }
       e.target.parentNode.removeAttribute("open");
-   }
-
-   else if (e.target.value === "Create") {
+   } else if (e.target.value === "Create") {
       const title = $("dialog.create-note input").value.trim();
       const p = $("dialog.create-note p");
       if (!title) {
@@ -93,17 +87,15 @@ $("dialog.create-note").onclick = async e => {
       }
       e.target.parentNode.removeAttribute("open");
    }
-}
+};
 
-$("dialog.give-prompt-ai").onclick = async e => {
+$("dialog.give-prompt-ai").onclick = async (e) => {
    if (e.target.value === "Cancel") {
       if (window.innerHeight > window.innerWidth && isSidebarHide) {
          showAndHideSidebar();
       }
       e.target.parentNode.removeAttribute("open");
-   }
-
-   else if (e.target.value === "Create") {
+   } else if (e.target.value === "Create") {
       const aiPrompt = $("dialog.give-prompt-ai input").value;
       const p = $("dialog.give-prompt-ai p");
       if (!aiPrompt) {
@@ -115,21 +107,19 @@ $("dialog.give-prompt-ai").onclick = async e => {
       $("dialog.give-prompt-ai input").value = "";
       e.target.parentNode.removeAttribute("open");
    }
-}
+};
 
-$("dialog.translate-dialog").onclick = e => {
+$("dialog.translate-dialog").onclick = (e) => {
    if (e.target.value === "Cancel") {
       if (window.innerHeight > window.innerWidth && isSidebarHide) {
          showAndHideSidebar();
       }
       e.target.parentNode.removeAttribute("open");
-   }
-
-   else if (e.target.value === "Translate") {
+   } else if (e.target.value === "Translate") {
       const sourceLang = $$("dialog.translate-dialog select")[0].value;
       const targetLang = $$("dialog.translate-dialog select")[1].value;
       const text = $(".editor-input").value;
       translateNote({ text, targetLang, sourceLang });
       e.target.parentNode.removeAttribute("open");
    }
-}
+};

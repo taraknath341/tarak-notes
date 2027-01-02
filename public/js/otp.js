@@ -1,7 +1,9 @@
 const queryParams = new URLSearchParams(location.search);
-const whatsappNumber = queryParams.get("whatsappNumber");
-const countryCode = queryParams.get("countryCode");
+const email = queryParams.get("email");
 
-const inputs = document.querySelectorAll("input");
-inputs[1].value = whatsappNumber;
-inputs[2].value = countryCode;
+if (!email) {
+   window.location.pathname = "/";
+}
+
+const emailInput = document.querySelector("input[name=email]");
+emailInput.value = email;
